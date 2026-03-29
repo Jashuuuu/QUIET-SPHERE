@@ -23,8 +23,26 @@ function App() {
         
         <div className="hero-image-container">
           <div className="halo"></div>
-          {/* Using a placeholder device.png/jpg, replace with your actual JPEG! */}
-          <img src="/device.png" alt="QuietSphere Device" className="hero-image" />
+          <img 
+            src="/product.jpg" 
+            alt="QuietSphere Device" 
+            className="hero-image enhanced-product-image"
+            style={{
+              maxWidth: '600px',
+              borderRadius: '20px',
+              boxShadow: '0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(74,144,226,0.3), 0 0 60px rgba(154,96,255,0.2)',
+              transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+              animation: 'fadeIn 1s ease-out, float 6s ease-in-out infinite'
+            }}
+            onMouseOver={(e) => {
+              e.target.style.transform = 'scale(1.05)';
+              e.target.style.boxShadow = '0 25px 60px rgba(0,0,0,0.6), 0 0 50px rgba(74,144,226,0.4), 0 0 70px rgba(154,96,255,0.3)';
+            }}
+            onMouseOut={(e) => {
+              e.target.style.transform = 'scale(1)';
+              e.target.style.boxShadow = '0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(74,144,226,0.3), 0 0 60px rgba(154,96,255,0.2)';
+            }}
+          />
         </div>
         
         <a href="#features" className="btn-primary">Experience QuietSphere today</a>
